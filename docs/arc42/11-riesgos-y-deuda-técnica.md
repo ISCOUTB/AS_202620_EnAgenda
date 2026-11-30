@@ -219,3 +219,39 @@ La base PostgreSQL del servidor se actualizó a 7d297b6ad7b3 después de crear
 un respaldo temporal y comprobar su índice. Se confirmó manualmente la
 recuperación del panel. No se ensayó restauración ni se extrajo todavía el
 respaldo.
+
+
+## 11.8 Deuda técnica derivada de la sustentación final — 29-Nov-2026
+
+Las recomendaciones de la sustentación final que no se implementaron en este
+cierre se registran como deuda técnica priorizada. Su análisis completo está en
+la [matriz de retroalimentación](../entrega-final/01-matriz-retroalimentacion.md).
+
+### DT-05 — Eliminación de invitados
+
+Los invitados pueden agregarse, pero no eliminarse. Eliminar una invitación
+afecta la integridad de los datos: debe definirse qué ocurre con su token, su
+estado de asistencia y el cupo de 30 invitados por evento. Además, la regla
+actual de correo único se valida en el servicio de alta y no existe una
+restricción UNIQUE en el esquema (véase la sección 8.4).
+
+**Consecuencia:** el organizador no puede corregir un invitado agregado por error.
+
+**Plan:** definir si el borrado es lógico o físico, invalidar de inmediato el
+enlace personal, exigir confirmación del organizador, rechazar la operación en
+eventos cerrados y cubrirla con pruebas de autorización, de invalidación del
+token y de liberación de cupo.
+
+### DT-06 — Adaptación del panel de administración a móviles
+
+Las invitaciones públicas se visualizan en celulares, pero el panel del
+organizador no está optimizado para pantallas pequeñas. Una adaptación completa
+requiere revisar la jerarquía visual, los componentes y los puntos de quiebre, y
+validarlos en varios dispositivos y navegadores.
+
+**Consecuencia:** la experiencia de administración desde celular es limitada.
+
+**Plan:** primero ajustar las vistas más usadas (lista de invitados, creación y
+edición de eventos) y después extender el diseño adaptable al resto del panel,
+con controles táctiles de tamaño adecuado y pruebas manuales en resoluciones
+móviles.

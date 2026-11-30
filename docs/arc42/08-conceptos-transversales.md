@@ -134,7 +134,6 @@ sesiones. La preferencia `usuarios.tema` usa una lista cerrada de colores y una
 migración con valor predeterminado `violeta` para cuentas existentes. No se inyecta
 CSS libre desde formularios. Las páginas privadas usan `Cache-Control: no-store`.
 
-<<<<<<< HEAD
 ## Seguridad y privacidad — revisión del 23-Nov-2026
 
 El modelo de amenazas identifica activos, actores, límites de confianza,
@@ -153,7 +152,6 @@ configuración efectiva de cookies del servidor siguen pendientes de revisión.
 La auditoría local posterior al cambio a pytest 9.0.3 no encontró avisos
 conocidos en el inventario examinado. La ejecución del nuevo workflow de
 auditoría aún debe verificarse.
-=======
 
 ## Operación de Tareas, Agenda, Presupuesto y paletas — 23-Nov-2026
 
@@ -188,4 +186,16 @@ Pruebas con SQLite acreditan reglas de negocio y aislamiento de datos, no bloque
 concurrente real en PostgreSQL. No hay auditoría de cambios de gastos ni claves de
 idempotencia para su creación; las redirecciones tras POST evitan repetición por
 recarga normal, no garantizan exactamente una vez ante reintentos de red.
->>>>>>> 88de7c8 (Completa módulos del evento, temas e invitación pública azul)
+
+## 8.7 Presentación de la lista de invitados — 29-Nov-2026
+
+La pantalla de invitados del organizador (`invitados_evento`) muestra cada
+invitación como un elemento desplegable (`<details>`/`<summary>`). El resumen
+visible contiene el nombre y el estado de asistencia; el detalle contiene el
+correo, el enlace personal y la acción «Ver como invitado».
+
+Se eligió el elemento nativo de HTML porque no requiere JavaScript, funciona
+con teclado y no modifica el modelo de datos ni los servicios de aplicación. El
+cambio es solo de presentación: las reglas de propiedad, vigencia y consistencia
+descritas en las secciones 8.3 y 8.4 no se alteran, y la página sigue leyendo
+PostgreSQL en cada petición.

@@ -106,3 +106,15 @@ Calidad de EnAgenda
 | Entorno | Prueba de carga inicial con hasta 10 usuarios concurrentes |
 | Respuesta | El sistema procesa la operación y devuelve el resultado solicitado |
 | Medida | El percentil 95 de las respuestas de las operaciones medidas debe ser menor de 2 segundos |
+
+
+### EC-06 — Compacidad de la lista de invitados
+
+| Elemento | Descripción |
+|---|---|
+| Fuente del estímulo | Propietario del evento |
+| Estímulo | Consulta la lista de invitados de un evento con varios invitados registrados |
+| Artefacto | Pantalla de gestión de invitados |
+| Entorno | Aplicación web en funcionamiento normal |
+| Respuesta | Cada invitado se muestra de forma compacta con su nombre y estado; el correo y el enlace personal se despliegan bajo demanda |
+| Medida | Verificado con pruebas automatizadas: la lista usa elementos desplegables y conserva el correo, el enlace y la acción de vista previa del invitado |
