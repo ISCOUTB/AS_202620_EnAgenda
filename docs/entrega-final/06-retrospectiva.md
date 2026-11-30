@@ -21,4 +21,27 @@ completa; los cambios visuales necesitan una revisión explícita del diff.
 
 ## Jeimy Méndez
 
-*(Completar: qué funcionó, qué no, qué haría distinto y una lección sobre la edición de eventos.)*
+**Qué funcionó:** considero que EnAgenda logró reunir en una misma aplicación
+los aspectos principales de organizar un evento: invitados, respuestas, tareas,
+agenda y presupuesto. La separación por módulos facilitó agregar funciones, y
+PostgreSQL permitió conservar los datos al reiniciar la aplicación. Las pruebas
+nos ayudaron a comprobar reglas y detectar errores durante los cambios.
+
+**Qué no funcionó:** hubo dificultades al integrar nuestros cambios con Git y al
+mantener el entorno desplegado actualizado. Una función podía funcionar en local
+y fallar en Dokploy si no se había aplicado la migración correspondiente. También
+dejamos funciones importantes, como editar las fechas de un evento, para el final,
+y parte de la documentación C4 quedó atrás respecto al código.
+
+**Qué haría distinto:** definiría desde el principio el ciclo completo del evento:
+crearlo, editarlo, gestionar sus invitados y cerrarlo. Incluiría una revisión del
+código y de la documentación antes de integrar cambios, y un procedimiento de
+despliegue que contemple respaldo, migraciones y comprobación de las funciones.
+También revisaría explícitamente la interfaz, porque las pruebas de lógica no
+aseguran que los estilos y tamaños se vean como esperamos.
+
+**Lección:** editar una fecha implica pensar qué sucede con las invitaciones ya
+compartidas y las respuestas existentes. Prefiero conservar sus enlaces y
+respuestas, mostrar los datos actualizados y explicar que ampliar el plazo puede
+habilitar nuevamente la confirmación. Aprendí que el funcionamiento de la app
+depende tanto del código como de la base de datos, la documentación y el despliegue.

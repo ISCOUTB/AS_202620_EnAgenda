@@ -67,3 +67,10 @@
 | Fecha | Herramienta | Propósito | Qué se aceptó | Qué se rechazó | Cómo se verificó |
 |---|---|---|---|---|---|
 | 23-Nov-2026 | ChatGPT / Codex | Integrar las paletas completas con el diseño actualizado y completar los módulos operativos por evento. | Azul como predeterminado y alternativas terracota, vino y verde; paletas para barra lateral, tarjetas, formularios y autenticación; agenda con CRUD, zona de Cartagena y validación de cruces; presupuesto con límite, gastos, pagos y Decimal; conservación del CRUD de tareas con cierre de edición al finalizar/cancelar; migración posterior al merge 7d297b6ad7b3. | Sustituir la estructura visual existente; guardar dinero en float; mostrar únicamente un cambio de botón mientras el resto permanece azul; modificar eventos ajenos o cerrados; borrar las tareas e invitaciones existentes. | python -m pytest -q: 83 passed en Python 3.12; pruebas HTTP con CSRF activo y bases SQLite aisladas; upgrade y downgrade de migraciones con datos previos; generación offline de SQL PostgreSQL correcta. No se ejecutó Docker ni concurrencia real PostgreSQL. La revisión visual en navegador debe completarse en el equipo local, porque Chromium no pudo iniciarse en el entorno de revisión. |
+
+## Apoyo en edición de eventos y documentación final
+
+Se utilizó asistencia de IA para proponer e implementar el formulario y caso de
+uso de edición, pruebas de autorización y consistencia, actualización de C4 y un
+borrador de la reflexión de Jeimy. La reflexión debe ser revisada por su autora.
+Las pruebas automatizadas no sustituyen la comprobación visual ni del despliegue.

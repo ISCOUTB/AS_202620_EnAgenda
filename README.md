@@ -318,3 +318,9 @@ EnAgenda se despliega en Dokploy institucional mediante Docker Compose.
 
 La URL pública y HTTPS se documentarán cuando se configure un dominio o host
 válido en Dokploy.
+
+## Cierre del proyecto
+
+- [Edición de eventos y fechas de invitación](docs/edicion-eventos.md).
+- [C4: contexto](docs/c4/nivel-1-contexto.md), [contenedores](docs/c4/nivel-2-contenedores.md) y [componentes](docs/c4/nivel-3-componentes.md).
+- [Retrospectiva del equipo](docs/entrega-final/06-retrospectiva.md).

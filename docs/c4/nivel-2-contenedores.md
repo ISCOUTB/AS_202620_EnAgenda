@@ -2,19 +2,28 @@
 
 ```mermaid
 C4Container
-    title EnAgenda — contenedores actuales
-    Person(organizador, "Organizador", "Administra sus eventos")
-    Person(invitado, "Invitado", "Consulta y responde su invitación")
-    System_Boundary(sistema, "EnAgenda") {
-        Container(web, "Aplicación web", "Python / Flask / Gunicorn", "HTML, API y módulos de negocio; almacén heredado y métricas en memoria del proceso")
-        ContainerDb(db, "Base de datos", "PostgreSQL 17", "Usuarios, eventos e invitaciones persistentes; volumen postgres_data")
+    title EnAgenda: contenedores
+    Person(org, "Organizador", "Cuenta autenticada")
+    Person(inv, "Invitado", "Enlace con token")
+    System_Boundary(s, "EnAgenda") {
+        Container(web, "Aplicación web", "Python / Flask / Gunicorn / Jinja2", "Interfaz HTML, API heredada y lógica del monolito modular")
+        ContainerDb(db, "Base de datos", "PostgreSQL", "Usuarios, eventos, invitaciones, tareas, actividades, límites de presupuesto y gastos")
     }
-    Rel(organizador, web, "Administra", "HTTP / HTML")
-    Rel(invitado, web, "Consulta y responde", "HTTP / HTML o JSON heredado")
-    Rel(web, db, "Lee y confirma transacciones", "SQL / psycopg / SQLAlchemy")
+    System_Ext(smtp, "Servidor SMTP", "Servicio de correo externo")
+    Rel(web, smtp, "Envía enlaces al agregar invitados", "SMTP / STARTTLS")
+    Rel(org, web, "Administra sus eventos y preferencias", "HTTP / HTML")
+    Rel(inv, web, "Consulta y responde su invitación", "HTTP / HTML")
+    Rel(web, db, "Consulta y modifica mediante transacciones", "SQLAlchemy / psycopg / SQL")
 ```
 
-Los módulos Python son componentes internos de Flask, no contenedores desplegables.
-La memoria heredada vive dentro de cada worker; no es una base compartida ni caché.
-No se despliegan broker ni caché de negocio. PostgreSQL y Flask corresponden a los
-servicios `db` y `enagenda` de `docker-compose.yml`.
+Flask renderiza la interfaz en el servidor. Los módulos Python y SQLAlchemy son
+partes de la aplicación, no servicios independientes. Docker Compose define los
+servicios `enagenda` y `db`; PostgreSQL conserva sus datos en un volumen.
+Alembic versiona el esquema y debe ejecutarse también en cada base desplegada.
+Dokploy administra el despliegue; el protocolo externo y TLS dependen de su
+configuración, por lo que el diagrama no afirma que HTTPS esté verificado.
+
+Las rutas heredadas `/invitacion/<token>` y `/api/v1/invitaciones/<token>` usan
+un almacén en memoria por proceso; no comparten los datos del flujo persistente
+`/eventos/invitacion/<token>`. Las métricas también viven en memoria. No hay
+broker ni caché de negocio desplegados.

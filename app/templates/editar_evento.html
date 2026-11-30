@@ -1,0 +1,19 @@
+{% extends 'cuenta_base.html' %}
+{% block titulo %}Editar evento{% endblock %}
+{% block contenido %}
+<a class="back-link" href="{{ url_for('detalle_evento', evento_id=evento_id) }}">← Volver al evento</a>
+<h1>Editar evento</h1>
+<p>Fechas y horas de Colombia. El límite de confirmación aplica a todas las invitaciones.</p>
+<p>Los enlaces y las respuestas se conservan. Si amplías un plazo vencido, los invitados podrán responder nuevamente. Avisa a tus invitados: no se envían notificaciones automáticas.</p>
+<p>Las actividades de la agenda conservan sus horarios; revísalas si cambias la fecha del evento.</p>
+{% if mensaje_error %}<div class="error-message" role="alert">{{ mensaje_error }}</div>{% endif %}
+<section class="event-card"><form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<p><label for="titulo">Título</label><input id="titulo" name="titulo" maxlength="150" required value="{{ datos.titulo }}"></p>
+<p><label for="descripcion">Descripción</label><textarea id="descripcion" name="descripcion" maxlength="2000">{{ datos.descripcion }}</textarea></p>
+<p><label for="ubicacion">Ubicación</label><input id="ubicacion" name="ubicacion" maxlength="255" required value="{{ datos.ubicacion }}"></p>
+<p><label for="fecha_evento">Fecha y hora del evento</label><input id="fecha_evento" name="fecha_evento" type="datetime-local" step="1" required value="{{ datos.fecha_evento }}"></p>
+<p><label for="fecha_limite_confirmacion">Límite para responder las invitaciones</label><input id="fecha_limite_confirmacion" name="fecha_limite_confirmacion" type="datetime-local" step="1" required value="{{ datos.fecha_limite_confirmacion }}"></p>
+<button class="create-button" type="submit">Guardar cambios</button>
+</form></section>
+{% endblock %}

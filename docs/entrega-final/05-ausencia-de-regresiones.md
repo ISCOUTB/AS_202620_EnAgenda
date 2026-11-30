@@ -1,55 +1,59 @@
 # Evidencia de ausencia de regresiones
 
-Este documento acredita que los cambios aceptados en la entrega final no
-introdujeron regresiones en el comportamiento existente del sistema.
+## Ejecución de pruebas
 
-## Ejecución local
-
-| Momento | Comando | Resultado |
-|---|---|---|
-| Antes de los cambios (estado de `master`) | `python -m pytest -q` | 83 pruebas aprobadas |
-| Después de la recomendación 1 | `python -m pytest -q` | 86 pruebas aprobadas |
-
-Las 83 pruebas anteriores se mantienen aprobadas sin modificarlas. Las 3
-pruebas nuevas (`tests/test_invitados_colapsables.py`) verifican el cambio de
-la lista de invitados.
-
-## Pipeline de integración continua
-
-- Commit evaluado: [`d8c56f3`](https://github.com/ISCOUTB/AS_202620_EnAgenda/commit/d8c56f3716524b21435a14d140aabf78582b9ddc)
-- Ejecución de `CI / test (push)` en verde: [ver run](https://github.com/ISCOUTB/AS_202620_EnAgenda/actions/runs/46353269629/job/141631407937)
-- Rama: `master`
-
-### Resultado de las comprobaciones del commit
-
-| Comprobación | Resultado |
+| Momento | Resultado |
 |---|---|
-| CI / test (push) | Aprobada |
-| Auditoría de dependencias / auditoría (push) | Aprobada |
-| Taller mensajes y consistencia / experimento (push) | Aprobada |
-| pages build and deployment (build, deploy y report-build-status) | Aprobadas |
-| SonarCloud Code Analysis | **No aprobada** (Quality Gate fallido) |
+| Antes de los cambios de entrega final | 83 pruebas aprobadas |
+| Después de la lista de invitados colapsable | 86 pruebas aprobadas |
+| Preparación del paquete de edición de eventos | 96 pruebas aprobadas en Python 3.12 |
 
-La comprobación `CI / test` ejecuta la suite de pruebas del repositorio y es la
-que acredita la ausencia de regresiones funcionales: fue aprobada tras los
-cambios.
+La preparación del paquete se verificó con:
 
-## Alcance y limitación declarada
+python -m pytest -q --tb=short
 
-El Quality Gate de SonarCloud falló en el análisis de este commit. SonarCloud
-evalúa métricas de calidad estática del código nuevo (por ejemplo, cobertura,
-duplicación y avisos de mantenibilidad o seguridad) y no mide si el sistema se
-comporta correctamente, por lo que su fallo no contradice los resultados de la
-suite de pruebas. No se analizó la causa concreta del fallo dentro de este
-cierre, y no se afirma que el Quality Gate esté aprobado.
+Las 96 pruebas incluyen las 86 anteriores y diez casos nuevos de edición:
+conservación de invitaciones y respuestas, validación de fechas, autorización,
+CSRF, eventos cerrados y ampliación del plazo de confirmación.
 
-Se registra como pendiente de revisión: consultar el informe de SonarCloud,
-identificar la condición incumplida y corregirla o justificarla en una
-iteración posterior.
+Esta ejecución corresponde al entorno de preparación del paquete. La
+verificación después de integrar los cambios del repositorio debe registrarse
+por separado.
 
-## Qué no demuestra esta evidencia
+## Pipeline del commit anterior a la edición de eventos
 
-- No sustituye pruebas de carga ni de concurrencia real sobre PostgreSQL; las
-  pruebas automatizadas usan SQLite para aislar los datos.
-- Las pruebas no validan el aspecto visual de la lista desplegable; esa
-  verificación se realizó manualmente en escritorio y en vista móvil.
+- Commit evaluado: [d8c56f3](https://github.com/ISCOUTB/AS_202620_EnAgenda/commit/d8c56f3716524b21435a14d140aabf78582b9ddc).
+- Ejecución registrada: [CI / test](https://github.com/ISCOUTB/AS_202620_EnAgenda/actions/runs/46353269629/job/141631407937).
+- Rama: master.
+
+| Comprobación | Resultado registrado |
+|---|---|
+| CI / test | Aprobada |
+| Auditoría de dependencias | Aprobada |
+| Taller de mensajes y consistencia | Aprobada |
+| Pages: build, deploy y report-build-status | Aprobadas |
+| SonarCloud Code Analysis | No aprobada: Quality Gate fallido |
+
+Estos resultados corresponden al commit indicado. No acreditan todavía el
+pipeline de la edición de eventos.
+
+## Verificación tras integrar la edición
+
+Pendiente de registrar el hash del commit integrado, la ejecución de CI y sus
+resultados después de subir los cambios.
+
+## Alcance y limitaciones
+
+Las pruebas aprobadas aportan evidencia sobre los comportamientos cubiertos;
+no garantizan la ausencia de todos los errores.
+
+El Quality Gate de SonarCloud del commit anterior falló. Su causa concreta
+queda pendiente de revisar en el informe. No se afirma que todas las
+comprobaciones estén aprobadas.
+
+Las pruebas con SQLite no sustituyen pruebas de concurrencia real sobre
+PostgreSQL, pruebas de carga ni comprobaciones del despliegue.
+
+La revisión visual de la lista desplegable fue reportada por el equipo en
+escritorio y móvil. La nueva pantalla de edición requiere su propia revisión
+visual y funcional en el entorno desplegado.

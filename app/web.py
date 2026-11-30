@@ -43,6 +43,8 @@ from src.eventos.infraestructura.repositorio_eventos import (
 )
 from src.usuarios.infraestructura.modelo_usuario import UsuarioModelo
 from src.eventos.aplicacion.crear_evento import crear_evento
+from src.eventos.aplicacion.editar_evento import editar_evento
+from src.compartido.aplicacion.acceso_evento import obtener_evento
 from src.invitaciones.infraestructura.modelo_invitacion import InvitacionModelo
 from src.eventos.infraestructura.modelo_evento import EventoModelo
 
@@ -286,6 +288,45 @@ def nuevo_evento():
         "crear_evento.html",
         mensaje_error=mensaje_error,
     )
+
+
+@app.route("/eventos/<int:evento_id>/editar", methods=["GET", "POST"])
+@login_requerido
+def editar_evento_web(evento_id):
+    zona = ZoneInfo("America/Bogota")
+    try:
+        with SessionLocal() as sesion:
+            evento = obtener_evento(sesion, evento_id, session["usuario_id"])
+            if evento.estado in ("finalizado", "cancelado"):
+                abort(400, description="El evento está cerrado.")
+            datos = {
+                "titulo": evento.titulo, "descripcion": evento.descripcion or "",
+                "ubicacion": evento.ubicacion,
+                "fecha_evento": fecha_utc(evento.fecha_evento).astimezone(zona).isoformat(timespec="seconds")[:19],
+                "fecha_limite_confirmacion": fecha_utc(evento.fecha_limite_confirmacion).astimezone(zona).isoformat(timespec="seconds")[:19],
+            }
+    except LookupError:
+        abort(404)
+    mensaje_error = None
+    if request.method == "POST":
+        datos = {campo: request.form.get(campo, "") for campo in datos}
+        try:
+            fechas = []
+            for campo in ("fecha_evento", "fecha_limite_confirmacion"):
+                fecha = datetime.fromisoformat(datos[campo])
+                if fecha.tzinfo is not None:
+                    raise ValueError("Escribe las fechas en hora de Colombia, sin zona adicional.")
+                fechas.append(fecha.replace(tzinfo=zona))
+            editar_evento(session["usuario_id"], evento_id, datos["titulo"],
+                          datos["descripcion"], datos["ubicacion"], *fechas)
+            flash("Evento actualizado. Las invitaciones muestran los nuevos datos; comparte el cambio con tus invitados.", "success")
+            return redirect(url_for("detalle_evento", evento_id=evento_id), code=303)
+        except LookupError:
+            abort(404)
+        except ValueError as error:
+            mensaje_error = str(error)
+    return render_template("editar_evento.html", datos=datos, evento_id=evento_id,
+                           mensaje_error=mensaje_error), 400 if mensaje_error else 200
 
 
 @app.get("/eventos/<int:evento_id>")

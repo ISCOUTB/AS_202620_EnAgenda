@@ -30,6 +30,9 @@
 
     <section class="detail-info">
         <h2>Información del evento</h2>
+        {% if evento.estado not in ('finalizado', 'cancelado') %}
+        <a class="event-action" href="{{ url_for('editar_evento_web', evento_id=evento.id) }}">Editar evento y fechas de invitación →</a>
+        {% endif %}
 
         {% if evento.descripcion %}
             <p class="detail-description">

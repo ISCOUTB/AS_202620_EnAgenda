@@ -12,8 +12,18 @@ Suite completa tras el cambio: 86 pruebas aprobadas (83 existentes + 3 nuevas).
 
 ## Recomendación 2 — Edición de eventos (aceptada)
 
-> Sección a cargo de la persona que implementa la edición: archivos modificados,
-> descripción del cambio, pruebas agregadas y enlaces de historial.
+| Archivo | Cambio |
+|---|---|
+| `src/eventos/aplicacion/editar_evento.py` | Caso de uso con propietario activo, estado abierto, fechas y transacción. |
+| `app/web.py` | GET/POST de edición con sesión, CSRF y hora de Colombia. |
+| `app/templates/editar_evento.html`, `detalle_evento.html` | Formulario precargado y acceso desde el detalle. |
+| `tests/test_editar_evento.py` | Diez casos ejecutados, incluyendo parametrización: conservación, fechas, permisos, CSRF, cierre y reapertura del plazo. |
+
+Ejecución en el entorno de preparación con Python 3.12: **96 pruebas aprobadas**
+(86 previas y 10 de edición). No se ejecutó Docker ni se validó visualmente en
+navegador en este entorno. Repetir pruebas en el equipo y verificar el despliegue.
+El historial y el pipeline se enlazarán después del commit real; no se atribuye
+una ejecución CI a cambios que aún no se han subido.
 
 ## Recomendaciones 3 y 4 (pendientes)
 

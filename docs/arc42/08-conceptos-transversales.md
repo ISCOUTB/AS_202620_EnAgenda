@@ -199,3 +199,11 @@ con teclado y no modifica el modelo de datos ni los servicios de aplicación. El
 cambio es solo de presentación: las reglas de propiedad, vigencia y consistencia
 descritas en las secciones 8.3 y 8.4 no se alteran, y la página sigue leyendo
 PostgreSQL en cada petición.
+
+## Edición de eventos y consistencia de invitaciones
+
+La edición de eventos propios y abiertos usa sesión, CSRF y una transacción con
+bloqueo de la fila. Valida fechas y conserva tokens y respuestas. El plazo es
+común a las invitaciones y ampliarlo permite responder nuevamente. Los horarios
+de agenda no se desplazan ni se envían notificaciones automáticas.
+Véase [reglas de edición](../edicion-eventos.md) y [componentes C4](../c4/nivel-3-componentes.md).

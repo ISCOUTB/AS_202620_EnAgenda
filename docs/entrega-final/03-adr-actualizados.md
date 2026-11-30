@@ -10,9 +10,9 @@ plantilla. Por eso no cumple el criterio para un ADR y se documenta en
 
 ## Recomendación 2 — edición de eventos
 
-> A cargo de quien implementa la edición. Si la decisión de cómo se propagan
-> los cambios de fecha a las invitaciones y a su fecha límite es de diseño,
-> crear un ADR nuevo en `docs/adr/` y enlazarlo aquí y en la matriz.
+Se incorpora [ADR-0006](../adr/0006-editar-eventos-conservar-invitaciones.md):
+actualizar el evento en una transacción, conservar enlaces y respuestas y
+consultar sus fechas actuales desde la invitación.
 
 ## Decisiones vigentes que no cambian
 
